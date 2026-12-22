@@ -14,7 +14,6 @@ import {
   doc,
   query,
   where,
-  orderBy,
   onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
@@ -53,7 +52,10 @@ googleBtn.addEventListener("click", async () => {
   try {
     await signInWithPopup(auth, provider);
   } catch (err) {
-    statusMsg.textContent = "Greška pri prijavi: " + err.message;
+    statusMsg.textContent =
+      err.code === "auth/unauthorized-domain"
+        ? `Domena ${location.hostname} nije dozvoljena. Dodaj je u Firebase konzoli: Authentication → Settings → Authorized domains.`
+        : "Greška pri prijavi: " + err.message;
   }
 });
  
@@ -117,13 +119,17 @@ onAuthStateChanged(auth, (user) => {
  
     const q = query(
       collection(db, "notes"),
-      where("uid", "==", user.uid),
-      orderBy("createdAt", "desc")
+      where("uid", "==", user.uid)
     );
  
     unsubscribeNotes = onSnapshot(
       q,
-      (snapshot) => renderNotes(snapshot.docs),
+      (snapshot) => {
+        // Sortiranje u pregledniku (najnovije prvo), pa Firestore indeks nije potreban.
+        // Tek dodana bilješka još nema vrijeme sa servera, zato ide na vrh.
+        const time = (d) => d.data().createdAt?.toMillis() ?? Number.MAX_SAFE_INTEGER;
+        renderNotes([...snapshot.docs].sort((a, b) => time(b) - time(a)));
+      },
       (err) => {
         notesList.innerHTML = `<p class="status-msg">Greška pri učitavanju bilješki: ${escapeHtml(err.message)}</p>`;
       }

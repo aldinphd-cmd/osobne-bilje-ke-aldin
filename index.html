@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Osobne bilješke — Firebase Auth</title>
+
+  <!-- Povezivanje CSS fajla -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div>
+        <h1>Osobne bilješke</h1>
+        <p class="subtitle">
+          Aldin Subašić • Softversko inženjerstvo
+        </p>
+      </div>
+
+      <div id="user-info" class="user-info">
+        Niste prijavljeni.
+      </div>
+
+      <button
+        id="logout-btn"
+        class="btn btn-secondary"
+        style="display: none;"
+      >
+        Odjava
+      </button>
+    </header>
+
+    <section id="auth-section" class="card auth-card">
+      <h2>Dobrodošao</h2>
+
+      <p>
+        Prijavi se svojim Google računom kako bi pristupio
+        svojim osobnim bilješkama.
+      </p>
+
+      <div class="auth-actions">
+        <button id="google-btn" class="btn btn-primary">
+          Prijavi se putem Googlea
+        </button>
+      </div>
+
+      <p id="status-msg" class="status-msg" role="status"></p>
+    </section>
+
+    <main
+      id="notes-section"
+      class="notes-layout"
+      style="display: none;"
+    >
+
+      <section class="card">
+        <h2>Nova bilješka</h2>
+
+        <form id="note-form" class="note-form">
+
+          <label for="note-title">Naslov</label>
+
+          <input
+            id="note-title"
+            type="text"
+            maxlength="120"
+            placeholder="Npr. Podsjetnik za ispit"
+            required
+          />
+
+          <label for="note-content">Sadržaj</label>
+
+          <textarea
+            id="note-content"
+            rows="4"
+            placeholder="Napiši svoju bilješku..."
+            required
+          ></textarea>
+
+          <button type="submit" class="btn btn-primary">
+            Spremi bilješku
+          </button>
+
+        </form>
+      </section>
+
+      <section class="card">
+
+        <div class="notes-header">
+          <h2>Moje bilješke</h2>
+          <span id="notes-count" class="badge">0</span>
+        </div>
+
+        <div id="notes-list" class="notes-list"></div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Povezivanje JavaScript fajla -->
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>
